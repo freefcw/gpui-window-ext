@@ -1,0 +1,37 @@
+[package]
+name = "gpui-window-ext"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+license = "Apache-2.0"
+description = "Zero-fork desktop window extensions (mouse passthrough, show/hide, always-on-top, overlay mode) for official GPUI 0.3"
+repository = "https://github.com/freefcw/gpui-window-ext"
+readme = "README.md"
+keywords = ["gpui", "window", "overlay", "desktop", "passthrough"]
+categories = ["gui", "os"]
+
+[features]
+default = ["gpui"]
+gpui = ["dep:gpui"]
+
+[dependencies]
+gpui = { version = "0.3", default-features = false, optional = true }
+raw-window-handle = { version = "0.6", features = ["std"] }
+thiserror = "2"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "bitflags", "NSResponder", "NSView", "NSWindow"] }
+
+[target.'cfg(any(target_os = "linux", target_os = "freebsd"))'.dependencies]
+x11rb = { version = "0.13", features = ["shape"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[dev-dependencies]
+gpui = { version = "0.3", default-features = false, features = ["font-kit", "wayland", "x11", "windows-manifest"] }
+gpui_platform = { version = "0.3", features = ["runtime_shaders", "wayland", "x11"] }
